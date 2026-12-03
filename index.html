@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>AeroGesture FX — Spatial Hand-Tracking Cam</title>
+  </head>
+  <body class="bg-black text-white overflow-hidden select-none antialiased">
+    <div id="app" class="relative w-screen h-screen overflow-hidden bg-black">
+      <!-- Layer 1: Full-Viewport Mirrored Integrated Camera -->
+      <video
+        id="camera-feed"
+        class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300"
+        autoplay
+        playsinline
+        muted
+      ></video>
+
+      <!-- Layer 2: Cinematic Dimming & Vignette Overlay -->
+      <div
+        id="dimming-overlay"
+        class="pointer-events-none absolute inset-0 z-10"
+        aria-hidden="true"
+      ></div>
+
+      <!-- Layer 3: Three.js Spatial 3D & Shader Canvas (Neon Lasers sit here behind user) -->
+      <canvas
+        id="fx-canvas"
+        class="pointer-events-none absolute inset-0 z-20 w-full h-full block"
+      ></canvas>
+
+      <!-- Layer 4: Segmented Foreground User Silhouette (places user in front of background Neon Lasers) -->
+      <canvas
+        id="person-foreground"
+        class="pointer-events-none absolute inset-0 z-[25] w-full h-full block opacity-0 transition-opacity duration-300"
+      ></canvas>
+
+      <!-- Layer 5: Foreground Disco Lights & Mirror-Ball Spots (in front of user!) -->
+      <canvas
+        id="disco-foreground"
+        class="pointer-events-none absolute inset-0 z-[27] w-full h-full block opacity-0 transition-opacity duration-300"
+      ></canvas>
+
+      <!-- Layer 6: Minimal iOS Glassmorphism HUD -->
+      <div id="hud-root" class="pointer-events-none absolute inset-0 z-30"></div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
